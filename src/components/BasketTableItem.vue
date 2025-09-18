@@ -38,9 +38,9 @@ const remove=()=>{
           </td>
           <td>
             <div class="basket-item__quantity">
-              <button class="quantity-button" @click="$emit(decrease)">–</button>
+              <button class="quantity-button" @click="decrease">–</button>
               <input type="number" :value="quantity" min="1" />
-              <button class="quantity-button" @click="$emit(increase)">+</button>
+              <button class="quantity-button" @click="increase">+</button>
             </div>
           </td>
           <td>
