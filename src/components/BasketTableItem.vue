@@ -8,6 +8,16 @@ defineProps({
       quantity: Number,
       imageUrl: String,
 })
+const emit=defineEmits(['descrease-item-quantity','increase-item-quantity','delete-item'])
+const decrease=()=>{
+  emit('descrease-item-quantity')
+}
+const increase=()=>{
+  emit('increase-item-quantity')
+}
+const remove=()=>{
+  emit('delete-item')
+}
 </script>
 <template>
 <tr>
@@ -28,16 +38,16 @@ defineProps({
           </td>
           <td>
             <div class="basket-item__quantity">
-              <button class="quantity-button" @click="$emit('descrease-item-quantity')">–</button>
+              <button class="quantity-button" @click="$emit(decrease)">–</button>
               <input type="number" :value="quantity" min="1" />
-              <button class="quantity-button" @click="$emit('increase-item-quantity')">+</button>
+              <button class="quantity-button" @click="$emit(increase)">+</button>
             </div>
           </td>
           <td>
             <p class="basket-item__price">$ {{ price * quantity }}</p>
           </td>
           <td>
-            <button class="btn btn-delete" aria-label="Удалить" @click="$emit('delete-item')">
+            <button class="btn btn-delete" aria-label="Удалить" @click="remove">
               <svg
                 class="w-6 h-6 text-gray-800 dark:text-white"
                 aria-hidden="true"
